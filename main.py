@@ -1,3 +1,5 @@
+import logging
+logging.basicConfig(level=logging.INFO)
 
 # main.py
 from fastapi import FastAPI, Depends, HTTPException, status
@@ -54,9 +56,11 @@ class BalanceResponse(BaseModel):
 # Helper to check idempotency
 def check_idempotency(db: Session, key: str):
     existing = db.query(models.IdempotencyKey).filter(models.IdempotencyKey.key == key).first()
+    logging.info(f"check_idempotency({key}): found={existing is not None}")
     return existing
 
 def store_idempotency(db: Session, key: str, response: dict):
+    logging.info(f"store_idempotency({key}): storing response {response}")
     db.add(models.IdempotencyKey(key=key, response=response))
 
 # Endpoints

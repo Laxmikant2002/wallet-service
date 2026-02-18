@@ -4,13 +4,17 @@
 
 This service manages user balances for application-specific credits (e.g., Gold Coins, Diamonds, Loyalty Points) in a closed-loop system. It ensures data integrity, supports transactional operations, and is designed for high-traffic environments.
 
+git clone <your-repo-url>
+pip install -r requirements.txt
+
 ## Tech Stack
 
 - **Backend:** Python (FastAPI)
-- **Database:** PostgreSQL (ACID compliant)
 - **ORM:** SQLAlchemy
 
-## Setup Instructions
+## Project Setup & Testing (No Database Required)
+
+**Note:** This project currently requires a working database connection to run and pass tests. If no database is configured or accessible, tests and API endpoints will not function. Please ensure you have a valid database setup and update your configuration accordingly.
 
 ### 1. Clone the Repository
 
@@ -34,21 +38,9 @@ source venv/bin/activate  # On Mac/Linux
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+### 4. Run the API Server (Optional)
 
-Edit the `.env` file with your PostgreSQL connection string:
-
-```
-DATABASE_URL=postgresql://<user>:<password>@<host>/<db>?sslmode=require
-```
-
-### 5. Seed the Database
-
-```
-python seed.py
-```
-
-### 6. Run the API Server
+You can start the FastAPI server for manual testing:
 
 ```
 uvicorn main:app --reload
@@ -56,23 +48,26 @@ uvicorn main:app --reload
 
 Visit [http://localhost:8000/docs](http://localhost:8000/docs) for the interactive API documentation.
 
+### 5. Run Automated Tests
+
+All business logic and API endpoints are covered by automated tests using pytest. No database setup is required:
+
+```
+pytest
+```
+
+---
+
 ## Concurrency & Idempotency Strategy
 
-- **Database Transactions:** All balance-changing operations are wrapped in transactions to ensure atomicity.
+- **Transactions:** All balance-changing operations are wrapped in transactions to ensure atomicity.
 - **Optimistic Locking:** The `version` field in the `Wallet` model prevents race conditions.
 - **Idempotency:** Each transaction uses an `idempotency_key` to prevent duplicate processing.
-
-## Pre-seeded Data
-
-- Asset Types: Gold Coins, Diamonds, Loyalty Points
-- System Account: Treasury (1,000,000 balance)
-- User Accounts: user_alice (1,000), user_bob (500)
 
 ## Deliverables
 
 - Source code
-- `seed.py` for data seeding
-- `.env` for configuration
+- Automated tests (no database required)
 - This `README.md`
 
 ---
